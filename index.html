@@ -325,6 +325,13 @@ body.page-open{overflow:hidden}
 @keyframes pileGlow{0%,100%{filter:drop-shadow(0 0 5px #d53cff)}50%{filter:drop-shadow(0 0 17px #ffdf7c)}}
 .deck-stack strong{animation:pileGlow 3s ease-in-out infinite}
 @media(max-width:650px){.piles{gap:24px}.pile{width:88px;height:128px}.deck-stack strong{font-size:17px}.create-full-content{padding:12px}.create-form-card{padding:22px}}
+
+/* FIX: dedicated full-screen navigation layers */
+.full-page{display:block;position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;min-height:100dvh;z-index:99999!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding: max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 0%,#70218f 0%,#210b32 50%,#07020d 100%)}
+.full-page.hidden{display:none!important}
+body.page-open{overflow:hidden!important;height:100%;touch-action:pan-y}
+.full-page-content{width:min(100%,960px);min-height:calc(100dvh - 85px);margin:12px auto 0;padding:12px 0 40px}
+.full-page-head{position:sticky;top:0;padding-top:5px;backdrop-filter:blur(12px)}
 </style></head>
 <body>
 <div id="app">
@@ -375,9 +382,11 @@ let S=null,sel=null,turnTimer=null,turnSeconds=30,turnBusy=false,virusChoiceReso
 const $=x=>document.getElementById(x);
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));$(id).classList.add('active')}
 function goHome(){show('home')}
-function openCreate(){$('createPanel').classList.remove('hidden');document.body.classList.add('page-open')}
-function closeCreate(){$('createPanel').classList.add('hidden');document.body.classList.remove('page-open')}
-function openInfo(t,m){$('infoTitle').textContent=t;$('infoText').textContent=m;$('infoPanel').classList.remove('hidden');document.body.classList.add('page-open')}
+function closeAllPages(){['infoPanel','createPanel'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});document.body.classList.remove('page-open')}
+function openPage(id){closeAllPages();const el=$(id);if(!el)return;el.classList.remove('hidden');document.body.classList.add('page-open');el.scrollTop=0;requestAnimationFrame(()=>{el.scrollTop=0})}
+function openCreate(){openPage('createPanel')}
+function closeCreate(){closeAllPages()}
+function openInfo(t,m){$('infoTitle').textContent=t;$('infoText').textContent=m;openPage('infoPanel')}
 function openRules(){
  $('infoTitle').textContent='قوانين MICRO الكاملة';
  $('infoText').innerHTML=`<div class="rules-grid">
@@ -388,9 +397,9 @@ function openRules(){
  <section class="rules-card"><h2>سير اللعب</h2><ol><li>توزيع الأوراق على جميع اللاعبين (تشمل بطاقة الحماية).</li><li>يبدأ اللاعب الأول، ويتم تنفيذ تأثير البطاقة المستخدمة.</li><li>تستمر الأدوار حتى يتحقق أحد شروط الفوز: النجاة أو جمع حروف MICRO.</li></ol></section>
  <section class="rules-card warning"><h2>⚠ ملاحظات هامة</h2><ul><li>أوراق اللاعب الخاسر لا تعود إلى الكومة وتخرج معه نهائياً (لتقليل عدد الأوراق وجعل اللعب أكثر صعوبة).</li><li>لا يمكن استخدام بطاقة الحماية إلا عند سحب الفيروس.</li><li>يجوز استخدام باقي البطاقات في أي وقت مناسب لدورك.</li></ul></section>
  </div>`;
- $('infoPanel').classList.remove('hidden');document.body.classList.add('page-open');
+ openPage('infoPanel');
 }
-function closeInfo(){$('infoPanel').classList.add('hidden');document.body.classList.remove('page-open')}
+function closeInfo(){closeAllPages()}
 function card(t,v=null){return {id:Math.random().toString(36).slice(2),t,v}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeDeck(n){let d=[];for(let v of [1,2,4]){for(let i=0;i<4;i++)d.push(card('draw',v));for(let i=0;i<4;i++)d.push(card('discard',v))}
@@ -553,4 +562,7 @@ function showChoice(titleText,description,choices){
  });
 }
 async function drawOne(fromBot=false){if(S.drawn||S.done||!S.deck.length|| (turnBusy&&!fromBot))return;let p=current(),c=S.deck.pop();S.drawn=true;if(c.t==='virus'){await resolveVirus(p,c);if(checkWin())return}else{p.hand.push(c);log(p.name+' سحب ورقة واحدة.')}render();if(checkWin())return;move()}
+
+// Keep full-page screens at document root, independent from home/game visibility.
+['infoPanel','createPanel'].forEach(id=>{const el=$(id);if(el&&el.parentElement!==document.body)document.body.appendChild(el)});
 </script>
