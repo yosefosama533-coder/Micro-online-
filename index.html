@@ -332,6 +332,41 @@ body.page-open{overflow:hidden}
 body.page-open{overflow:hidden!important;height:100%;touch-action:pan-y}
 .full-page-content{width:min(100%,960px);min-height:calc(100dvh - 85px);margin:12px auto 0;padding:12px 0 40px}
 .full-page-head{position:sticky;top:0;padding-top:5px;backdrop-filter:blur(12px)}
+
+/* In-game rules access and fixed player seating */
+.game-head-actions{display:flex;gap:8px;align-items:center}
+.game-head-actions button{width:48px;height:48px;padding:0;font-size:21px}
+.game-rules-overlay{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at top,#35104d,#090411 75%);overflow-y:auto;padding:12px 14px 28px;overscroll-behavior:contain}
+.game-rules-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 4px 14px;background:#10071df2;backdrop-filter:blur(12px);color:#ffe18a;font-size:20px}
+.game-rules-head button{padding:8px 13px;font-size:13px}
+.game-rules-content{max-width:1000px;margin:0 auto}
+.game-rules-content .rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.game-head-actions button{width:42px;height:42px}.game-rules-content .rules-grid{grid-template-columns:1fr}.game-rules-head{font-size:17px}}
+
+
+/* MICRO ornate 3D card treatment */
+.card{position:relative!important;isolation:isolate!important;border:2px solid #f8d77a!important;border-radius:15px!important;padding:3px!important;background:linear-gradient(145deg,#fff0a6 0%,#8c4d13 12%,#260638 25%,#090311 72%,#f5c65d 100%)!important;box-shadow:0 9px 15px #000d,0 0 0 1px #ffefb0,0 0 15px #d82fff99,inset 0 0 9px #ffe6a3!important;overflow:visible!important}
+.card:before{content:""!important;display:block!important;position:absolute!important;inset:5px!important;z-index:3!important;border:1px solid #f9df8c!important;border-radius:10px!important;pointer-events:none!important;box-shadow:inset 0 0 9px #e34cff66,0 0 6px #f7ce67aa!important}
+.card:after{content:"✦"!important;display:grid!important;place-items:center!important;position:absolute!important;z-index:4!important;top:7px!important;left:8px!important;width:14px!important;height:14px!important;color:#ffe58d!important;font-size:10px!important;text-shadow:0 0 7px #f0b5ff!important;border:0!important;pointer-events:none!important}
+.card img{position:relative!important;z-index:1!important;width:100%!important;height:100%!important;object-fit:fill!important;border-radius:10px!important;filter:drop-shadow(0 3px 5px #000d) saturate(1.08)!important}
+.card .card-label{z-index:5!important;bottom:7px!important;left:8px!important;right:8px!important;padding:3px 2px!important;border:1px solid #eac66b!important;border-radius:6px!important;background:linear-gradient(90deg,#17051ddd,#42105add,#17051ddd)!important;color:#ffe9a5!important;font-size:9px!important;letter-spacing:.1px!important;box-shadow:0 2px 5px #000b!important}
+.card.protect{border-color:#8bd5ff!important;box-shadow:0 9px 15px #000d,0 0 0 1px #bceaff,0 0 17px #27aaffaa!important}
+.card.virus{border-color:#ff9b9b!important;box-shadow:0 9px 15px #000d,0 0 0 1px #ffc2b7,0 0 18px #ff274cbb!important}
+.card.magic{border-color:#ffe18b!important;box-shadow:0 9px 15px #000d,0 0 0 1px #fff0b2,0 0 17px #ffb52aaa!important}
+.card.letter{border-color:#f0a8ff!important;box-shadow:0 9px 15px #000d,0 0 0 1px #ffe0ff,0 0 18px #d32cffbb!important}
+.card.selected{transform:translateY(-19px) scale(1.07)!important;filter:drop-shadow(0 0 12px #ffe27b)!important}
+.opponent-card{position:relative!important;display:block!important;flex:0 0 31px!important;width:31px!important;height:49px!important;margin-left:-10px!important;border:2px solid #f4d276!important;border-radius:7px!important;background:radial-gradient(ellipse at 50% 38%,#6e168a 0%,#26053b 48%,#090311 100%)!important;box-shadow:2px 4px 7px #000c,0 0 7px #d52cff99,inset 0 0 0 2px #5d2b70,inset 0 0 0 4px #e4b75d!important;transform:rotate(var(--fan-rot,0deg)) translateY(var(--fan-y,0px))!important;transform-origin:50% 100%!important}
+.opponent-card:before{content:"MICRO";position:absolute;inset:6px 3px;display:grid;place-items:center;border:1px solid #d8a94f;border-radius:4px;color:#ffe17d;font:900 6px Georgia,serif;letter-spacing:.2px;text-shadow:0 0 5px #d72cff;writing-mode:vertical-rl;box-shadow:inset 0 0 8px #c52cff77}
+.opponent-card:after{content:"✦";position:absolute;top:2px;left:3px;color:#f8d77b;font-size:6px}
+.deck-pile{border:3px solid #f4d47a!important;background:linear-gradient(145deg,#ffe9a0,#8d5018 10%,#210531 25%,#08020e 80%,#e8b956)!important;box-shadow:0 12px 20px #000d,0 0 18px #d42affaa,inset 0 0 0 2px #fff0b2!important}
+.deck-stack{filter:drop-shadow(0 6px 7px #000c)!important}
+.deck-stack i{border:2px solid #f8d979!important;border-radius:12px!important;background:linear-gradient(145deg,#5b1875,#16051f 70%,#08020d)!important;box-shadow:0 4px 0 #7d451a,0 0 9px #c83bff88!important}
+.deck-stack strong{width:79%!important;height:85%!important;padding:3px!important;border:2px solid #ffe18b!important;border-radius:11px!important;background:linear-gradient(145deg,#fff0a4,#8e541e 9%,#26063d 24%,#08020e 80%)!important;box-shadow:0 6px 10px #000c,inset 0 0 10px #e33dff99!important;overflow:hidden!important}
+.deck-stack strong img{width:100%!important;height:100%!important;object-fit:fill!important;border-radius:7px!important;display:block!important}
+.discard-pile{border:3px solid #f5d27a!important;background:linear-gradient(145deg,#ffe5a0,#9a4c18 10%,#28051d 25%,#08020e 85%)!important;box-shadow:0 12px 20px #000d,0 0 18px #ff3d66aa,inset 0 0 0 2px #fff0b2!important}
+.discard-pile img{padding:3px!important;border:1px solid #ffe5a0!important;border-radius:10px!important;box-shadow:0 5px 12px #000c!important}
+@media(max-width:600px){.opponent-card{width:25px!important;flex-basis:25px!important;height:41px!important;margin-left:-8px!important}.card .card-label{font-size:7px!important;bottom:5px!important}}
+
 </style></head>
 <body>
 <div id="app">
@@ -359,14 +394,14 @@ body.page-open{overflow:hidden!important;height:100%;touch-action:pan-y}
 </section>
 <section id="game" class="screen game-screen">
 
-  <header class="game-head"><button onclick="goHome()">⌂</button><div class="brand">♛ MICRO</div><button onclick="openInfo('إعدادات الغرفة','إعدادات هذه الغرفة.')">⚙</button></header>
+  <header class="game-head"><button onclick="goHome()">⌂</button><div class="brand">♛ MICRO</div><div class="game-head-actions"><button onclick="openGameRules()" aria-label="قوانين اللعبة">📜</button><button onclick="openInfo('إعدادات الغرفة','إعدادات هذه الغرفة.')">⚙</button></div></header>
   <div class="game-info"><div><small>المباراة</small><b id="turnTitle">الدور</b></div><div class="round-chip">ROUND 01</div><div><small>الكومة</small><b id="deckStatus">0</b></div></div>
   <div class="table-wrap">
     <div class="seat top" id="seatTop"><div class="player-avatar"><span>♟</span></div><div class="seat-meta"><b>لاعب 2</b><small>5 أوراق</small></div><div class="opponent-hand"></div></div>
     <div class="seat left" id="seatLeft"><div class="player-avatar"><span>♟</span></div><div class="seat-meta"><b>لاعب 3</b><small>5 أوراق</small></div><div class="opponent-hand"></div></div>
     <div class="seat right" id="seatRight"><div class="player-avatar"><span>♟</span></div><div class="seat-meta"><b>لاعب 4</b><small>5 أوراق</small></div><div class="opponent-hand"></div></div>
     <div class="seat bottom" id="seatBottom"><div class="player-avatar"><span>♟</span></div><div class="seat-meta"><b>أنت</b><small>5 أوراق</small></div></div>
-    <div class="table-core"><div class="table-watermark">MICRO</div><div class="piles"><div class="pile deck-pile" onclick="drawFromPile()" role="button" aria-label="اسحب ورقة"><div class="deck-stack"><i></i><i></i><i></i><strong>MICRO</strong></div><b id="deckCount">0</b><small>اسحب ورقة</small></div><div class="pile discard-pile play-zone" ondragover="cardDragOver(event)" ondrop="cardDrop(event)" role="button" aria-label="مكان استخدام الورقة"><b id="topCard">—</b><small>آخر ورقة</small></div></div><div class="table-caption">SURVIVE THE VIRUS</div></div>
+    <div class="table-core"><div class="table-watermark">MICRO</div><div class="piles"><div class="pile deck-pile" onclick="drawFromPile()" role="button" aria-label="اسحب ورقة"><div class="deck-stack"><i></i><i></i><i></i><strong><img src="${CARD_ART.micro}" alt="MICRO" /></strong></div><b id="deckCount">0</b><small>اسحب ورقة</small></div><div class="pile discard-pile play-zone" ondragover="cardDragOver(event)" ondrop="cardDrop(event)" role="button" aria-label="مكان استخدام الورقة"><b id="topCard">—</b><small>آخر ورقة</small></div></div><div class="table-caption">SURVIVE THE VIRUS</div></div>
   </div>
   <div class="game-status" id="turnStatus"></div><div class="turn-clock" id="turnClock">⏱ 30</div>
   <div class="players" id="players"></div>
@@ -375,6 +410,7 @@ body.page-open{overflow:hidden!important;height:100%;touch-action:pan-y}
     <p class="muted rule-note">لديك 30 ثانية: العب ورقة أو اسحب ورقة، وينتقل الدور تلقائياً. عند انتهاء الوقت يلعب البوت.</p>
   </div>
   <div class="panel"><b>سجل المباراة</b><div class="log" id="log"></div></div>
+  <div id="gameRulesPanel" class="game-rules-overlay hidden"><div class="game-rules-head"><b>📜 قوانين MICRO</b><button onclick="closeGameRules()">✕ إغلاق</button></div><div id="gameRulesContent" class="game-rules-content"></div></div>
 </section>
 </div>
 <script>
@@ -400,6 +436,8 @@ function openRules(){
  openPage('infoPanel');
 }
 function closeInfo(){closeAllPages()}
+function openGameRules(){openRules();$('gameRulesContent').innerHTML=$('infoText').innerHTML;$('infoPanel').classList.add('hidden');$('gameRulesPanel').classList.remove('hidden');document.body.classList.add('page-open')}
+function closeGameRules(){$('gameRulesPanel').classList.add('hidden');document.body.classList.remove('page-open')}
 function card(t,v=null){return {id:Math.random().toString(36).slice(2),t,v}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeDeck(n){let d=[];for(let v of [1,2,4]){for(let i=0;i<4;i++)d.push(card('draw',v));for(let i=0;i<4;i++)d.push(card('discard',v))}
@@ -424,7 +462,7 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function current(){return S.players[S.turn]}
 function render(){let p=current();$('turnTitle').textContent='الدور: '+p.name;$('turnStatus').textContent=S.drawn?'لقد سحبت ورقة؛ انتهى دورك.':'استخدم ورقة أو اسحب ورقة واحدة.';$('deckStatus').textContent='الاتجاه: '+(S.dir===1?'يمين':'شمال');$('players').innerHTML=S.players.map((x,i)=>`<div class="player"><b>${esc(x.name)}</b><br><small>${x.alive?x.hand.length+' أوراق':'خارج المباراة'}</small>${i===S.turn?' ◀ دورك':''}</div>`).join('');
  const seatIds=['seatBottom','seatRight','seatTop','seatLeft'];
- seatIds.forEach((id,pos)=>{let el=$(id);if(!el)return;let pl=pos<S.players.length?S.players[(S.turn+pos)%S.players.length]:null;el.style.display=pl?'flex':'none';if(pl){el.querySelector('.seat-meta b').textContent=pl.name;el.querySelector('.seat-meta small').textContent=pl.alive?pl.hand.length+' أوراق':'خرج من اللعب';el.classList.toggle('active',pl===p);let fan=el.querySelector('.opponent-hand');if(fan){fan.innerHTML=pl.hand.map((_,i)=>{let count=pl.hand.length,mid=(count-1)/2,delta=i-mid,rot=Math.max(-30,Math.min(30,delta*7)),y=Math.abs(delta)*2.1;return `<span class="opponent-card" style="--fan-rot:${rot}deg;--fan-y:${y}px"></span>`}).join('')}}});
+ seatIds.forEach((id,pos)=>{let el=$(id);if(!el)return;let pl=pos<S.players.length?S.players[pos]:null;el.style.display=pl?'flex':'none';if(pl){el.querySelector('.seat-meta b').textContent=pl.name;el.querySelector('.seat-meta small').textContent=pl.alive?pl.hand.length+' أوراق':'خرج من اللعب';el.classList.toggle('active',pl===p);let fan=el.querySelector('.opponent-hand');if(fan){fan.innerHTML=pl.hand.map((_,i)=>{let count=pl.hand.length,mid=(count-1)/2,delta=i-mid,rot=Math.max(-30,Math.min(30,delta*7)),y=Math.abs(delta)*2.1;return `<span class="opponent-card" style="--fan-rot:${rot}deg;--fan-y:${y}px"></span>`}).join('')}}});
  $('deckCount').textContent=S.deck.length;$('topCard').innerHTML=S.discard.length?`<img src="${cardArt(S.discard.at(-1))}" alt="الورقة المستخدمة">`:`<img src="${CARD_ART.micro}" alt="MICRO">`;$('handTitle').textContent='أوراق '+p.name;
  const count=p.hand.length,mid=(count-1)/2;$('hand').innerHTML=p.hand.map((c,i)=>{let d=i-mid,rot=Math.max(-17,Math.min(17,d*4.3)),y=Math.abs(d)*2.2;return `<div class="card ${sel===i?'selected':''}" style="--fan-rot:${rot}deg;--fan-y:${y}px" data-card-index="${i}" draggable="true" onpointerdown="cardPointerDown(event,${i})" onpointermove="cardPointerMove(event,${i})" onpointerup="cardPointerUp(event,${i})" ondragstart="cardDragStart(event,${i})" onclick="selectCard(${i})"><img draggable="false" src="${cardArt(c)}" alt="${title(c)}"><span class="card-label">${title(c)}</span></div>`}).join('');$('drawBtn').disabled=S.drawn||S.done||!S.deck.length;$('deckStatus').textContent=S.deck.length}
 
