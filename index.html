@@ -298,6 +298,33 @@ body{background:radial-gradient(ellipse at 50% 0%,#45105d 0,#170822 52%,#07020d 
 .full-page-head button{width:48px;height:48px;border-radius:50%;font-size:22px}.full-page-head .brand{font-size:25px}.full-page-content{max-width:900px;margin:10px auto 0;text-align:center}.full-page-content>.crown{font-size:44px;color:#ffdc76}.full-page-content h1{font-size:clamp(27px,6vw,42px);margin:0 0 18px;color:#ffe18a;text-shadow:0 3px 0 #713c18,0 0 20px #e43cff}.full-page-body{color:#fff;text-align:right}.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rules-card{padding:17px;border:2px solid #d9a9ff;border-radius:20px;background:linear-gradient(145deg,#351044ee,#100619f5);box-shadow:0 0 0 3px #4c1763,0 0 22px #c52eff77,inset 0 0 18px #f8d67b12}.rules-card h2{margin:0 0 12px;text-align:center;color:#ffe17e;font-size:22px}.rules-card h3{color:#ffdf79;margin:12px 0 3px;font-size:16px}.rules-card p,.rules-card li{line-height:1.8;color:#f5eafa;font-size:14px}.rules-card ol,.rules-card ul{padding-right:22px}.letter-row{display:flex;justify-content:center;gap:8px}.letter-row b{width:52px;height:68px;display:grid;place-items:center;border:2px solid #ffe18a;border-radius:12px;background:linear-gradient(145deg,#8c24a9,#17051f);font:900 30px Georgia;color:#ffe38c;box-shadow:0 5px 0 #633616,0 0 15px #d83dff}.rules-table{border:1px solid #a56cc3;border-radius:12px;overflow:hidden}.rules-table>div{display:grid;grid-template-columns:1fr 1fr;padding:9px;border-bottom:1px solid #75468b;text-align:center}.rules-table>div:first-child{color:#ffe18a;background:#401251}.rules-card.warning{border-color:#f3b64c}.rules-card.warning h2{color:#ffd36b}
 @media(max-width:650px){.rules-grid{grid-template-columns:1fr}.full-page{padding:8px 12px 24px}.rules-card{padding:14px}.rules-card p,.rules-card li{font-size:13px}.letter-row b{width:46px;height:60px}}
 
+
+/* Full-screen menu pages + premium 3D card piles */
+body.page-open{overflow:hidden}
+#createPanel.full-page{z-index:125;background:radial-gradient(ellipse at 50% 15%,#8520a5 0,#321047 48%,#07020d 100%)}
+.create-full-content{min-height:calc(100dvh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.create-form-card{width:min(100%,520px);padding:clamp(22px,5vw,42px);border:2px solid #f5d47d;border-radius:28px;background:linear-gradient(145deg,#45145fef,#100619f5);box-shadow:0 10px 0 #51244a,0 18px 45px #000b,0 0 35px #ce36ff88,inset 0 0 25px #ffe18a18;text-align:right}
+.create-form-card label{display:block;color:#ffe18a;font-weight:900;margin-top:16px}.create-form-card input,.create-form-card select{height:54px;border:2px solid #9b65b8;background:linear-gradient(145deg,#0b0615,#241033);font-size:17px}.create-form-card .start-btn{width:100%;margin-top:25px;min-height:58px;font-size:20px}
+.full-page-content{padding-bottom:35px}.full-page-head button{box-shadow:0 5px 0 #59321b,0 8px 20px #0009}
+/* Draw pile: layered beveled cards with gold foil edges */
+.piles{gap:clamp(20px,4vw,48px);align-items:center;perspective:900px}
+.pile{position:relative;width:clamp(92px,12vw,132px);height:clamp(132px,17vw,188px);border:3px solid #ffe69a;border-radius:17px;background:linear-gradient(145deg,#22052f,#090411 62%,#4b1261);box-shadow:0 7px 0 #8a4d20,0 12px 0 #32103d,0 19px 26px #000c,0 0 24px #d83cff99,inset 0 0 0 3px #a76b32,inset 0 0 22px #d42cff44;transform:rotateY(-8deg) rotateX(4deg);transition:transform .22s,filter .22s;cursor:pointer}
+.pile:before{content:"";position:absolute;inset:5px;border:1px solid #f5d77d;border-radius:12px;box-shadow:inset 0 0 14px #d13cff55;pointer-events:none}
+.deck-pile{background:linear-gradient(145deg,#4b1264,#16051f 48%,#08040f);isolation:isolate}
+.deck-stack{position:absolute;inset:0;display:grid;place-items:center;transform:translate(-3px,-7px)}
+.deck-stack i{position:absolute;inset:8px 7px -7px 11px;border:2px solid #d9a34d;border-radius:14px;background:linear-gradient(145deg,#321044,#08040f);box-shadow:0 5px 0 #6f3a1c}
+.deck-stack i:nth-child(2){transform:translate(4px,5px) rotate(3deg);z-index:-1}.deck-stack i:nth-child(3){transform:translate(8px,10px) rotate(6deg);z-index:-2}
+.deck-stack strong{position:relative;z-index:2;width:76%;height:82%;display:grid;place-items:center;border:2px solid #f5d77d;border-radius:12px;background:radial-gradient(circle,#55136c,#10051a 72%);color:#ffe18a;font:900 clamp(17px,2.5vw,25px) Georgia;letter-spacing:2px;text-shadow:0 0 12px #e33cff;box-shadow:inset 0 0 15px #c33cff66,0 5px 12px #000b}
+.deck-pile>b{position:absolute;top:-13px;right:-13px;z-index:5;min-width:31px;padding:3px 7px;border:2px solid #fff0a5;border-radius:20px;background:linear-gradient(#ffe9a0,#a96320);color:#2a1032;font-size:13px;box-shadow:0 3px 8px #0009}
+.pile small{position:absolute;bottom:-35px;white-space:nowrap;color:#ffe7a0;font-weight:900;text-shadow:0 2px 4px #000,0 0 10px #d83cff}
+.deck-pile:hover,.deck-pile:active{transform:translateY(-9px) rotateY(-4deg) scale(1.05);filter:brightness(1.2)}
+.discard-pile{overflow:visible;background:linear-gradient(145deg,#390b4b,#0a0612);border-color:#ffdc82}
+.discard-pile b{width:78%;height:82%;display:grid;place-items:center;border:2px solid #ffe5a0;border-radius:13px;background:radial-gradient(circle at 40% 25%,#9a244a,#28051d 70%);font-size:clamp(24px,4vw,42px);color:#fff0b2;text-shadow:0 0 16px #ff4b91;box-shadow:inset 0 0 18px #ff5a8c88,0 6px 12px #000b;transform:rotate(3deg)}
+.discard-pile:after{content:"";position:absolute;inset:9px;border:1px solid #ffcb82;border-radius:11px;pointer-events:none}
+.discard-pile small{bottom:-35px}
+@keyframes pileGlow{0%,100%{filter:drop-shadow(0 0 5px #d53cff)}50%{filter:drop-shadow(0 0 17px #ffdf7c)}}
+.deck-stack strong{animation:pileGlow 3s ease-in-out infinite}
+@media(max-width:650px){.piles{gap:24px}.pile{width:88px;height:128px}.deck-stack strong{font-size:17px}.create-full-content{padding:12px}.create-form-card{padding:22px}}
 </style></head>
 <body>
 <div id="app">
@@ -312,7 +339,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#45105d 0,#170822 52%,#07020d 
   </div>
   <div class="home-actions">
     <button class="main-action" onclick="openCreate()"><span class="action-icon">♜</span><span><b>إنشاء غرفة</b><small>العب مع أصدقائك</small></span><strong>‹</strong></button>
-    <button class="main-action quick" onclick="alert('اللعب السريع الأونلاين يحتاج إكمال خدمة الغرف على Firebase؛ غير مفعّل في هذه النسخة.')"><span class="action-icon">ϟ</span><span><b>اللعب السريع</b><small>ادخل مباراة جديدة</small></span><strong>‹</strong></button>
+    <button class="main-action quick" onclick="openInfo('اللعب السريع','اللعب السريع الأونلاين سيتم تفعيله بعد ربط الغرف بـ Firebase. يمكنك حالياً إنشاء مباراة محلية للاختبار.')"><span class="action-icon">ϟ</span><span><b>اللعب السريع</b><small>ادخل مباراة جديدة</small></span><strong>‹</strong></button>
   </div>
   <div class="home-bottom">
     <div class="nav-item" onclick="openInfo('المتجر','المتجر غير متصل بعد.')"><b>♢</b><small>المتجر</small></div>
@@ -321,7 +348,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#45105d 0,#170822 52%,#07020d 
     <div class="nav-item" onclick="openInfo('الأصدقاء','قائمة الأصدقاء والدعوات تحتاج ربط اللعب الجماعي.')"><b>♧</b><small>الأصدقاء</small></div>
   </div>
   <div id="virusAlert" class="virus-alert hidden"><div class="virus-alert-box"><div class="virus-orb">☣</div><h2>فيروس!</h2><p id="virusAlertText">انتبه!</p><button id="virusProtectBtn" class="protect-action" onclick="finishVirusChoice(false)">🛡 احمِ نفسك</button></div></div>
-  <div id="choicePanel" class="create-overlay hidden"><div class="create-box choice-box"><div class="crown">♛</div><h2 id="choiceTitle">اختر</h2><p id="choiceDescription" class="muted"></p><div id="choiceOptions" class="choice-options"></div></div></div><div id="infoPanel" class="full-page hidden"><header class="full-page-head"><button onclick="closeInfo()">↩</button><div class="brand">♛ MICRO</div><span></span></header><main class="full-page-content"><div class="crown">♛</div><h1 id="infoTitle">MICRO</h1><div id="infoText" class="full-page-body"></div></main></div><div id="createPanel" class="create-overlay hidden"><div class="create-box"><button class="close-create" onclick="closeCreate()">✕</button><div class="crown">♛</div><h2>إنشاء غرفة</h2><label>اسم اللاعب</label><input id="hostName" maxlength="18" value="اللاعب الأول"><label>عدد اللاعبين</label><select id="playerCount"><option value="2">2 لاعبين</option><option value="3">3 لاعبين</option><option value="4">4 لاعبين</option></select><button class="primary start-btn" onclick="newGame()">ابدأ المباراة</button><small class="muted">نسخة اختبار محلية على جهاز واحد</small></div></div>
+  <div id="choicePanel" class="create-overlay hidden"><div class="create-box choice-box"><div class="crown">♛</div><h2 id="choiceTitle">اختر</h2><p id="choiceDescription" class="muted"></p><div id="choiceOptions" class="choice-options"></div></div></div><div id="infoPanel" class="full-page hidden"><header class="full-page-head"><button onclick="closeInfo()">↩</button><div class="brand">♛ MICRO</div><span></span></header><main class="full-page-content"><div class="crown">♛</div><h1 id="infoTitle">MICRO</h1><div id="infoText" class="full-page-body"></div></main></div><div id="createPanel" class="full-page hidden"><header class="full-page-head"><button onclick="closeCreate()">↩</button><div class="brand">♛ MICRO</div><span></span></header><main class="full-page-content create-full-content"><div class="crown">♛</div><h1>إنشاء غرفة</h1><div class="create-form-card"><label>اسم اللاعب</label><input id="hostName" maxlength="18" value="اللاعب الأول"><label>عدد اللاعبين</label><select id="playerCount"><option value="2">2 لاعبين</option><option value="3">3 لاعبين</option><option value="4">4 لاعبين</option></select><button class="primary start-btn" onclick="newGame()">ابدأ المباراة</button><p class="muted">نسخة اختبار محلية على جهاز واحد</p></div></main></div>
 </section>
 <section id="game" class="screen game-screen">
 
@@ -348,8 +375,8 @@ let S=null,sel=null,turnTimer=null,turnSeconds=30,turnBusy=false,virusChoiceReso
 const $=x=>document.getElementById(x);
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));$(id).classList.add('active')}
 function goHome(){show('home')}
-function openCreate(){$('createPanel').classList.remove('hidden')}
-function closeCreate(){$('createPanel').classList.add('hidden')}
+function openCreate(){$('createPanel').classList.remove('hidden');document.body.classList.add('page-open')}
+function closeCreate(){$('createPanel').classList.add('hidden');document.body.classList.remove('page-open')}
 function openInfo(t,m){$('infoTitle').textContent=t;$('infoText').textContent=m;$('infoPanel').classList.remove('hidden');document.body.classList.add('page-open')}
 function openRules(){
  $('infoTitle').textContent='قوانين MICRO الكاملة';
